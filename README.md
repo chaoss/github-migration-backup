@@ -2,6 +2,13 @@
 
 A lightweight Python-based CLI tool to automate the process of exporting GitHub Organization repositories. This tool fetches all repositories from a specific organization, initiates a migration, monitors its status, and downloads the final archive.
 
+
+Sources used:
+- https://docs.github.com/en/migrations/using-ghe-migrator/exporting-migration-data-from-githubcom#exporting-the-organizations-repositories
+- https://docs.github.com/en/rest/migrations/orgs?apiVersion=2026-03-10
+
+This code was made as a one-time use script. It was mostly written using Gemini in the interest of saving time in a time-constrained scenario. It been run and works.
+
 ## 🚀 Features
 
 * **Automated Discovery**: Fetches up to 100 repositories automatically from the target organization.

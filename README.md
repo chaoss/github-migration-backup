@@ -63,6 +63,12 @@ uv run python3 backup.py download 54321
 ```
 * The file will be saved as `migration_ORG_ID.tar.gz` in your current directory.
 
+### 4. Unlock the repos
+Once the download is complete, the repos that were locked for the migration need to be unlocked
+```bash
+uv run python3 backup.py unlock 54321
+```
+
 ---
 
 ## ⚠️ Important Notes

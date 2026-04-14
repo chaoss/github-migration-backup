@@ -1,8 +1,9 @@
 import requests
 import json
+import os
 
 # --- Configuration ---
-GITHUB_TOKEN = "your_github_pat_here"
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 ORG_NAME = "chaoss"
 API_URL = f"https://api.github.com/orgs/{ORG_NAME}/repos?per_page=100"
 

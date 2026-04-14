@@ -44,7 +44,7 @@ The tool is divided into three main commands: `start`, `status`, and `download`.
 ### 1. Start a Migration
 This command fetches all repositories in the org and triggers the GitHub migration engine.
 ```bash
-python migrate.py start
+uv run python3 backup.py start
 ```
 * **Note**: This script is configured to lock repositories (making them read-only) during the migration.
 * **Output**: This will provide you with a **Migration ID** (e.g., `54321`). **Save this ID.**
@@ -52,14 +52,14 @@ python migrate.py start
 ### 2. Check Migration Status
 GitHub needs time to package the data. Use the ID from the previous step to check progress.
 ```bash
-python migrate.py status 54321
+uv run python3 backup.py status 54321
 ```
 * Wait until the status changes from `pending` or `exporting` to **`exported`**.
 
 ### 3. Download the Archive
 Once the status is `exported`, download the final `.tar.gz` file.
 ```bash
-python migrate.py download 54321
+uv run python3 backup.py download 54321
 ```
 * The file will be saved as `migration_ORG_ID.tar.gz` in your current directory.
 

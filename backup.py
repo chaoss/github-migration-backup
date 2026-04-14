@@ -72,6 +72,35 @@ def download_archive(migration_id):
         else:
             print(f"❌ Failed to download: {r.status_code}")
 
+def unlock_repositories(migration_id):
+    """Unlocks all repositories associated with a specific migration."""
+    # 1. Get the list of repositories from the migration status
+    url = f"https://api.github.com/orgs/{ORG}/migrations/{migration_id}"
+    res = requests.get(url, headers=HEADERS)
+    
+    if res.status_code != 200:
+        print(f"❌ Could not find migration {migration_id}: {res.text}")
+        return
+
+    repos = res.json().get("repositories", [])
+    if not repos:
+        print(f"❓ No repositories found for migration {migration_id}.")
+        return
+
+    print(f"🔓 Attempting to unlock {len(repos)} repositories...")
+
+    # 2. Iterate and DELETE the lock for each repo
+    for repo in repos:
+        repo_name = repo['name'] # The API returns full objects in the repo list
+        unlock_url = f"https://api.github.com/orgs/{ORG}/migrations/{migration_id}/repos/{repo_name}/lock"
+        
+        unlock_res = requests.delete(unlock_url, headers=HEADERS)
+        
+        if unlock_res.status_code == 204:
+            print(f"✅ Unlocked: {repo_name}")
+        else:
+            print(f"❌ Failed to unlock {repo_name}: {unlock_res.status_code}")
+
 def main():
     parser = argparse.ArgumentParser(description="GitHub Organization Migration Tool")
     subparsers = parser.add_subparsers(dest="command", help="Commands")
@@ -86,6 +115,10 @@ def main():
     # Download Command
     download_parser = subparsers.add_parser("download", help="Download a migration archive")
     download_parser.add_argument("id", type=int, help="The Migration ID")
+   
+    unlock_parser = subparsers.add_parser("unlock", help="Unlock all repos in a migration")
+    unlock_parser.add_argument("id", type=int, help="The Migration ID")
+
 
     args = parser.parse_args()
 
@@ -99,6 +132,8 @@ def main():
         check_status(args.id)
     elif args.command == "download":
         download_archive(args.id)
+    elif args.command == "unlock":
+        unlock_repositories(args.id)
     else:
         parser.print_help()
 
